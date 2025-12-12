@@ -1,23 +1,52 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
 import './App.css';
+import Home from './components/Home';
+import FormularioTransaccion from './components/FormularioTransaccion';
+import Estadisticas from './components/Estadisticas';
 
 function App() {
+  const [vista, setVista] = useState('home'); // 'home', 'ingreso', 'egreso', 'caja'
+  const [refresh, setRefresh] = useState(0);
+
+  const handleRefresh = () => {
+    setRefresh(prev => prev + 1);
+  };
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1>🎰 Sistema Quiniela</h1>
+        <nav>
+          <button onClick={() => setVista('home')} className={vista === 'home' ? 'active' : ''}>
+            Inicio
+          </button>
+          <button onClick={() => setVista('caja')} className={vista === 'caja' ? 'active' : ''}>
+            📊 Caja
+          </button>
+        </nav>
       </header>
+
+      <main>
+        {vista === 'home' && <Home setVista={setVista} />}
+        
+        {vista === 'ingreso' && (
+          <FormularioTransaccion 
+            tipo="ingreso" 
+            setVista={setVista}
+            onSuccess={handleRefresh}
+          />
+        )}
+        
+        {vista === 'egreso' && (
+          <FormularioTransaccion 
+            tipo="egreso" 
+            setVista={setVista}
+            onSuccess={handleRefresh}
+          />
+        )}
+        
+        {vista === 'caja' && <Estadisticas refresh={refresh} />}
+      </main>
     </div>
   );
 }
