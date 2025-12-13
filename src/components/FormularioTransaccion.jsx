@@ -20,6 +20,12 @@ function FormularioTransaccion({ tipo, setVista, onSuccess }) {
       return;
     }
 
+    // Validar que si es fiado, el cliente sea obligatorio
+    if (formData.metodoPago === 'fiado' && !formData.cliente.trim()) {
+      setMensaje('⚠️ Para fiados es obligatorio ingresar el nombre del cliente');
+      return;
+    }
+
     try {
       await axios.post(`${API_URL}/transacciones`, {
         tipo,
@@ -27,7 +33,12 @@ function FormularioTransaccion({ tipo, setVista, onSuccess }) {
         monto: parseFloat(formData.monto)
       });
       
-      setMensaje(`✅ ${tipo === 'ingreso' ? 'Ingreso' : 'Egreso'} registrado correctamente`);
+      if (formData.metodoPago === 'fiado') {
+        setMensaje(`✅ Fiado registrado correctamente para ${formData.cliente}`);
+      } else {
+        setMensaje(`✅ ${tipo === 'ingreso' ? 'Ingreso' : 'Egreso'} registrado correctamente`);
+      }
+      
       setFormData({
         categoria: 'quiniela',
         monto: '',
@@ -134,19 +145,46 @@ function FormularioTransaccion({ tipo, setVista, onSuccess }) {
               />
               🏦 Transferencia
             </label>
+            {tipo === 'ingreso' ? (
+              <label>
+                <input
+                  type="radio"
+                  name="metodoPago"
+                  value="fiado"
+                  checked={formData.metodoPago === 'fiado'}
+                  onChange={handleChange}
+                />
+                📝 Fiado
+              </label>
+            ) : null}
           </div>
         </div>
 
-        <div className="form-group">
-          <label>Cliente (opcional):</label>
-          <input
-            type="text"
-            name="cliente"
-            value={formData.cliente}
-            onChange={handleChange}
-            placeholder="Nombre del cliente"
-          />
-        </div>
+        {formData.metodoPago === 'fiado' ? (
+          <div className="form-group" key="cliente-fiado">
+            <label>
+              Cliente <span style={{color: '#e53935'}}>(obligatorio)</span>:
+            </label>
+            <input
+              type="text"
+              name="cliente"
+              value={formData.cliente}
+              onChange={handleChange}
+              placeholder="Nombre del cliente"
+            />
+          </div>
+        ) : (
+          <div className="form-group" key="cliente-opcional">
+            <label>Cliente (opcional):</label>
+            <input
+              type="text"
+              name="cliente"
+              value={formData.cliente}
+              onChange={handleChange}
+              placeholder="Nombre del cliente (opcional)"
+            />
+          </div>
+        )}
 
         <button type="submit" className="btn-submit">
           Registrar {tipo === 'ingreso' ? 'Ingreso' : 'Egreso'}
