@@ -70,6 +70,7 @@ form {
   font-size: 18px;
   transition: all 0.3s ease;
   box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
 }
 
 .form-group input[type="number"]::placeholder,
@@ -167,6 +168,201 @@ form {
   transform: translateY(-1px);
 }
 
+/* 🔥 SECCIÓN DE JUGADAS */
+.jugadas-section {
+  background: linear-gradient(135deg, #1a1f3a 0%, #0f1829 100%);
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.jugadas-section h3 {
+  color: #ffd700;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 22px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.jugada-item {
+  margin-bottom: 20px;
+  padding: 20px;
+  background: rgba(255, 215, 0, 0.05);
+  border-radius: 12px;
+  border: 2px solid rgba(255, 215, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.jugada-item:hover {
+  border-color: rgba(255, 215, 0, 0.4);
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+}
+
+/* 🔥 GRID CORREGIDO - FLEX EN VEZ DE GRID */
+.jugada-fields {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.jugada-fields .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+/* 🔥 ANCHOS ESPECÍFICOS PARA CADA CAMPO */
+.jugada-fields .field:nth-child(1) {
+  /* Número */
+  width: 140px;
+  min-width: 140px;
+}
+
+.jugada-fields .field:nth-child(2) {
+  /* Sorteo */
+  flex: 1 1 auto;
+  min-width: 220px;
+  max-width: 280px;
+}
+
+.jugada-fields .field:nth-child(3) {
+  /* Monto */
+  width: 130px;
+  min-width: 130px;
+}
+
+.jugada-fields .field label {
+  color: #ffd700;
+  font-size: 15px;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+  white-space: nowrap;
+  margin-bottom: 0;
+}
+
+.jugada-fields .field input,
+.jugada-fields .field select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  background: linear-gradient(135deg, #0f1829 0%, #1a1f3a 100%);
+  color: #ffd700;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  height: 48px;
+}
+
+.jugada-fields .field input::placeholder {
+  color: rgba(255, 215, 0, 0.3);
+  font-weight: normal;
+  font-size: 13px;
+}
+
+.jugada-fields .field select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffd700' d='M8 11L2 5h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 35px;
+  text-align: left;
+  padding-left: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jugada-fields .field select option {
+  background: linear-gradient(135deg, #1a1f3a 0%, #0f1829 100%);
+  color: #ffd700;
+  padding: 12px 15px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.jugada-fields .field select option:hover {
+  background: linear-gradient(135deg, #2a2f4a 0%, #1a1f3a 100%);
+}
+
+.jugada-fields .field select option:disabled {
+  color: #999;
+  background: rgba(229, 57, 53, 0.15);
+  opacity: 0.7;
+}
+
+.jugada-fields .field input:focus,
+.jugada-fields .field select:focus {
+  outline: none;
+  border-color: #ffd700;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  background: linear-gradient(135deg, #1a1f3a 0%, #0f1829 100%);
+}
+
+.btn-eliminar-jugada {
+  padding: 0;
+  background: linear-gradient(135deg, #c62828 0%, #e53935 100%);
+  color: white;
+  border: 2px solid #e53935;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.3s ease;
+  height: 48px;
+  width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+
+.btn-eliminar-jugada:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 15px rgba(229, 57, 53, 0.6);
+  background: linear-gradient(135deg, #e53935 0%, #f44336 100%);
+}
+
+.btn-agregar-jugada {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+  color: #ffd700;
+  border: 2px solid #4caf50;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+}
+
+.btn-agregar-jugada:hover {
+  background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+.total-jugadas {
+  text-align: center;
+  margin-top: 15px;
+  padding: 15px;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.05));
+  border-radius: 10px;
+  color: #ffd700;
+  font-size: 20px;
+  font-weight: bold;
+  border: 2px solid rgba(255, 215, 0, 0.4);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+}
+
 .mensaje {
   margin-top: 25px;
   padding: 18px;
@@ -194,13 +390,31 @@ form {
   }
 }
 
+/* 🔥 ESTILOS PARA SORTEOS CERRADOS */
+.sorteo-cerrado {
+  opacity: 0.6;
+  background: rgba(229, 57, 53, 0.1) !important;
+  border: 2px solid rgba(229, 57, 53, 0.3) !important;
+}
+
+.sorteo-cerrado-select {
+  border-color: rgba(229, 57, 53, 0.5) !important;
+  background: rgba(229, 57, 53, 0.05) !important;
+}
+
+.sorteo-cerrado-select option:disabled {
+  color: #999;
+  background: rgba(229, 57, 53, 0.1);
+}
+
+/* 🔥 RESPONSIVE MEJORADO */
 @media (max-width: 768px) {
   .formulario-container {
     padding: 10px;
   }
   
   form {
-    padding: 25px 20px;
+    padding: 25px 15px;
   }
   
   .radio-group {
@@ -210,5 +424,46 @@ form {
   .form-group input[type="number"],
   .form-group input[type="text"] {
     font-size: 16px;
+  }
+
+  /* 🔥 EN MOBILE: COLUMNA */
+  .jugada-fields {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .jugada-fields .field {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .btn-eliminar-jugada {
+    width: 100%;
+    height: 48px;
+    margin-bottom: 0;
+    margin-top: 10px;
+  }
+  
+  .jugada-fields .field select {
+    font-size: 14px;
+  }
+}
+
+/* 🔥 TABLET */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .jugada-fields .field:nth-child(1) {
+    width: 130px;
+    min-width: 130px;
+  }
+
+  .jugada-fields .field:nth-child(2) {
+    min-width: 200px;
+    max-width: 240px;
+  }
+
+  .jugada-fields .field:nth-child(3) {
+    width: 120px;
+    min-width: 120px;
   }
 }

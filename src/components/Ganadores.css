@@ -1,0 +1,746 @@
+.ganadores-container {
+  padding: 20px;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.ganadores-container h2 {
+  color: #ffd700;
+  margin-bottom: 30px;
+  text-align: center;
+  font-size: 36px;
+  text-shadow: 
+    0 0 10px rgba(255, 215, 0, 0.5),
+    2px 2px 4px rgba(0, 0, 0, 0.8);
+  letter-spacing: 2px;
+}
+
+/* PESTAÑAS */
+.tabs-container {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 15px 30px;
+  background: linear-gradient(135deg, #2a2f4a 0%, #1a1f3a 100%);
+  color: rgba(255, 215, 0, 0.7);
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.tab:hover {
+  border-color: #ffd700;
+  transform: translateY(-3px);
+}
+
+.tab.activa {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #0a0e27;
+  border-color: #ffd700;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+/* HISTORIAL GRID */
+.historial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+.sorteo-historial-card {
+  background: linear-gradient(135deg, #2a2f4a 0%, #1a1f3a 100%);
+  border-radius: 15px;
+  padding: 25px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.sorteo-historial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  border-color: #ffd700;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+}
+
+.sorteo-info h3 {
+  color: #ffd700;
+  font-size: 24px;
+  margin-bottom: 8px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.sorteo-info .fecha {
+  color: rgba(255, 215, 0, 0.7);
+  font-size: 14px;
+}
+
+.numero-ganador-mini {
+  display: flex;
+  gap: 5px;
+}
+
+.digito-mini {
+  width: 35px;
+  height: 40px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #0a0e27;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px rgba(255, 215, 0, 0.3);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.estadistica {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.estadistica .label {
+  color: #ffd700;
+  font-size: 16px;
+}
+
+.estadistica .valor {
+  color: #ffd700;
+  font-size: 22px;
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+/* 🔥 BOTONES EN CARD - FLEX */
+.botones-card {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-ver-detalle {
+  flex: 1;
+  padding: 12px;
+  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+  color: #ffd700;
+  border: 2px solid #2196f3;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+}
+
+.btn-ver-detalle:hover {
+  background: linear-gradient(135deg, #1565c0 0%, #1976d2 100%);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(33, 150, 243, 0.5);
+}
+
+/* 🔥 BOTÓN ELIMINAR GANADORES */
+.btn-eliminar-ganadores {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: linear-gradient(135deg, #c62828 0%, #e53935 100%);
+  color: white;
+  border: 2px solid #e53935;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(229, 57, 53, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-eliminar-ganadores:hover {
+  background: linear-gradient(135deg, #e53935 0%, #f44336 100%);
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 6px 20px rgba(229, 57, 53, 0.6);
+}
+
+.btn-eliminar-ganadores:active {
+  transform: scale(0.95) rotate(5deg);
+}
+
+/* BUSCAR GANADORES */
+.buscar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.selector-fecha-buscar {
+  background: linear-gradient(135deg, #2a2f4a 0%, #1a1f3a 100%);
+  padding: 25px;
+  border-radius: 15px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.selector-fecha-buscar .label {
+  color: rgba(255, 215, 0, 0.7);
+  font-size: 16px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.fecha-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.input-fecha {
+  padding: 12px 15px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  background: linear-gradient(135deg, #0f1829 0%, #1a1f3a 100%);
+  color: #ffd700;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+  min-width: 200px;
+}
+
+.input-fecha::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.input-fecha:focus {
+  outline: none;
+  border-color: #ffd700;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.btn-fecha-nav {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #2a2f4a 0%, #1a1f3a 100%);
+  color: #ffd700;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-fecha-nav:hover {
+  background: linear-gradient(135deg, #3a3f5a 0%, #2a2f4a 100%);
+  border-color: #ffd700;
+  transform: scale(1.05);
+}
+
+.fecha-seleccionada {
+  text-align: center;
+  color: #ffd700;
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  padding: 10px;
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 10px;
+}
+
+.sorteos-buscar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.sorteo-buscar-card {
+  background: linear-gradient(135deg, #2a2f4a 0%, #1a1f3a 100%);
+  border-radius: 15px;
+  padding: 20px;
+  border: 3px solid;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sorteo-buscar-card.sorteado {
+  border-color: #4caf50;
+}
+
+.sorteo-buscar-card.pendiente {
+  border-color: #ff9800;
+}
+
+.sorteo-buscar-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.sorteo-header-buscar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+}
+
+.sorteo-header-buscar h3 {
+  color: #ffd700;
+  font-size: 22px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.sorteo-header-buscar .hora {
+  color: #ffd700;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.sorteo-body-buscar {
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.numero-ganador-buscar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.digito-buscar {
+  width: 45px;
+  height: 55px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #0a0e27;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 28px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.info-20-nums {
+  color: rgba(255, 215, 0, 0.8);
+  font-size: 13px;
+  padding: 6px;
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.btn-procesar-ganadores {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+  color: white;
+  border: 2px solid #4caf50;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.btn-procesar-ganadores:hover {
+  background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+}
+
+.badge-ya-procesado {
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(135deg, #424242 0%, #616161 100%);
+  color: #ffd700;
+  border: 2px solid #757575;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.sorteo-sin-numero {
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.icono-pendiente {
+  font-size: 42px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.sorteo-sin-numero p {
+  color: #ffd700;
+  font-size: 16px;
+  margin: 0;
+}
+
+.subtexto-pendiente {
+  font-size: 13px !important;
+  opacity: 0.7 !important;
+}
+
+.estado-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.estado-badge.sorteado {
+  background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+  color: white;
+}
+
+.estado-badge.pendiente {
+  background: linear-gradient(135deg, #f57c00 0%, #ff9800 100%);
+  color: white;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-ganadores {
+  background: linear-gradient(135deg, #2a2f4a 0%, #1a1f3a 100%);
+  border-radius: 20px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 3px solid #ffd700;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(255, 215, 0, 0.3);
+  animation: slideUp 0.3s ease;
+  position: relative;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.btn-cerrar-modal {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #c62828 0%, #e53935 100%);
+  color: white;
+  border: 2px solid #e53935;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.btn-cerrar-modal:hover {
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 4px 15px rgba(229, 57, 53, 0.5);
+}
+
+.modal-header {
+  padding: 40px 40px 30px;
+  border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+  text-align: center;
+}
+
+.modal-header h3 {
+  color: #ffd700;
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.sorteo-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.sorteo-nombre {
+  color: #ffd700;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.sorteo-fecha {
+  color: rgba(255, 215, 0, 0.7);
+  font-size: 16px;
+}
+
+.numero-ganador-grande {
+  color: #ffd700;
+  font-size: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.digitos-grandes {
+  display: flex;
+  gap: 12px;
+}
+
+.digito-grande {
+  width: 60px;
+  height: 70px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #0a0e27;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 40px;
+  font-weight: bold;
+  box-shadow: 
+    0 6px 20px rgba(255, 215, 0, 0.4),
+    inset 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-body {
+  padding: 30px 40px 40px;
+}
+
+.modal-body h4 {
+  color: #ffd700;
+  font-size: 22px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.ganadores-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.ganador-item {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  background: linear-gradient(135deg, #1a1f3a 0%, #0f1829 100%);
+  border-radius: 12px;
+  border: 2px solid rgba(255, 215, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.ganador-item:hover {
+  border-color: #ffd700;
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+}
+
+.ganador-numero {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #0a0e27;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.ganador-info {
+  flex: 1;
+}
+
+.ganador-nombre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ganador-nombre .icono {
+  font-size: 20px;
+}
+
+.ganador-nombre strong {
+  color: #ffd700;
+  font-size: 20px;
+  text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+}
+
+.ganador-detalles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.ganador-detalles .detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ganador-detalles .label {
+  color: rgba(255, 215, 0, 0.6);
+  font-size: 12px;
+}
+
+.ganador-detalles .valor {
+  color: #ffd700;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.sin-datos {
+  text-align: center;
+  padding: 80px 20px;
+  color: #ffd700;
+}
+
+.sin-datos p {
+  font-size: 24px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.sin-datos .subtexto {
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+.loading {
+  text-align: center;
+  padding: 80px;
+  font-size: 24px;
+  color: #ffd700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+@media (max-width: 768px) {
+  .historial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sorteos-buscar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fecha-controls {
+    flex-direction: column;
+  }
+
+  .modal-ganadores {
+    margin: 10px;
+    max-height: 95vh;
+  }
+
+  .modal-header,
+  .modal-body {
+    padding: 20px;
+  }
+
+  .digitos-grandes {
+    gap: 8px;
+  }
+
+  .digito-grande {
+    width: 50px;
+    height: 60px;
+    font-size: 32px;
+  }
+
+  .ganador-detalles {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* 🔥 EN MOBILE: BOTONES UNO ARRIBA DEL OTRO */
+  .botones-card {
+    flex-direction: column;
+  }
+
+  .btn-eliminar-ganadores {
+    width: 100%;
+    height: 48px;
+  }
+}
